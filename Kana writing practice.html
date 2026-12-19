@@ -68,6 +68,10 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 8px;border-radius:1
 <details class="addlang"><summary data-i="add_lang"></summary><p class="credit" data-i="add_help"></p><textarea id="tpl" rows="8" spellcheck="false" data-ia="add_lang"></textarea><div class="row"><button id="fill" data-i="fill_tpl"></button><button id="expjson" data-i="export_json"></button><button id="savelang" class="primary" data-i="save_lang"></button></div><p id="langmsg" class="credit" aria-live="polite"></p>
 <div style="font-size:14px;color:var(--mute);margin-top:12px"><b style="color:var(--ink)" data-i="contrib_title"></b><ol style="padding-left:20px;line-height:1.6;margin:6px 0"><li data-i="contrib_1"></li><li data-i="contrib_2"></li><li data-i="contrib_3"></li><li data-i="contrib_4"></li></ol><a id="repolink" target="_blank" rel="noopener noreferrer" style="color:var(--accent)" hidden data-i="contrib_link"></a><span id="reposoon" data-i="contrib_soon"></span></div></details>
 </main>
+<footer style="text-align:center;padding:20px 16px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:40px">
+<p style="margin:8px 0"><a href="mailto:oleksa.vyshnivsky@gmail.com" style="color:var(--accent);text-decoration:none">📧 Email me</a></p>
+<p style="margin:8px 0"><a href="https://github.com/oleksavyshnivsky/alphapractice" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">🔗 View on GitHub</a></p>
+</footer>
 <script>
 (function(){
 var H="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
@@ -193,10 +197,10 @@ en:{
 "aria_pad": "Writing pad",
 "aria_order": "Stroke order diagram",
 "aria_lang": "Language",
-"add_lang": "Add a language",
+"add_lang": "Add an interface language",
 "add_help": "Fill the template, translate the values (not the keys), and save. The language is kept in this browser.",
 "fill_tpl": "Fill template",
-"save_lang": "Save language",
+"save_lang": "Save interface language",
 "err_json": "Not valid: check the JSON, the code and the name.",
 "err_builtin": "That code is built in.",
 "saved": "Saved.",
@@ -610,8 +614,9 @@ $("paper").onchange=function(){sheetPage=0;renderSheet()};
 $("shprev").onclick=function(){sheetPage--;renderSheet()};$("shnext").onclick=function(){sheetPage++;renderSheet()};
 $("sheetpdf").onclick=function(){var btn=this,L=lay();btn.disabled=true;loadFonts(L.items).then(function(){var cv=document.createElement("canvas"),jp=[],K=200/25.4,chain=Promise.resolve();
 for(var i=0;i<L.pages;i++)(function(i){chain=chain.then(function(){drawPage(cv,L,i,K);return new Promise(function(r){cv.toBlob(r,"image/jpeg",.92)})}).then(function(b){return b.arrayBuffer()}).then(function(buf){jp.push({d:new Uint8Array(buf),w:cv.width,h:cv.height})})})(i);
-return chain.then(function(){return dl.save({filename:"practice-"+cur+"-"+L.P.n+".pdf",data:pdfFrom(jp,L.P)})})}).catch(function(){}).then(function(){btn.disabled=false})};
-try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){dl=d;$("sheetpdf").hidden=!d;$("sheetnodl").hidden=!!d}).catch(function(){})}catch(e){}
+return chain.then(function(){var pdf=pdfFrom(jp,L.P),fn="practice-"+cur+"-"+L.P.n+".pdf";if(dl&&dl.save){return dl.save({filename:fn,data:pdf})}else{var url=URL.createObjectURL(pdf),a=document.createElement("a");a.href=url;a.download=fn;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url)}})}).catch(function(){}).then(function(){btn.disabled=false})};
+try{if(window.claude&&claude.use)claude.use("downloads").then(function(d){dl=d;$("sheetpdf").hidden=!d;$("sheetnodl").hidden=!!d}).catch(function(){fallbackDownload()})}catch(e){fallbackDownload()}
+function fallbackDownload(){dl={save:function(){return Promise.resolve()}};$("sheetpdf").hidden=false;$("sheetnodl").hidden=true}
 start("hira");apply();size();
 })();
 </script>
