@@ -58,6 +58,12 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 8px;border-radius:1
 .iface label{font-weight:700;color:var(--accent);font-size:16px}
 .lbl{font-size:14px;color:var(--mute);font-weight:700}
 .done{padding:40px 0;text-align:center;color:var(--mute)}
+.sidebar{position:fixed;top:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:100}
+.sidebar a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);color:var(--bg);text-decoration:none;font-size:20px;transition:all 200ms ease;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.sidebar a:hover{transform:scale(1.1);box-shadow:0 4px 12px rgba(0,0,0,0.25)}
+.sidebar a:active{transform:scale(0.95)}
+@media(max-width:480px){.sidebar{top:12px;right:12px}}
+@media(max-width:360px){.sidebar{top:8px;right:8px}.sidebar a{width:40px;height:40px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -84,10 +90,10 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 8px;border-radius:1
 <details class="addlang"><summary data-i="add_lang"></summary><p class="credit" data-i="add_help"></p><textarea id="tpl" rows="8" spellcheck="false" data-ia="add_lang"></textarea><div class="row"><button id="fill" data-i="fill_tpl"></button><button id="expjson" data-i="export_json"></button><button id="savelang" class="primary" data-i="save_lang"></button></div><p id="langmsg" class="credit" aria-live="polite"></p>
 <div style="font-size:14px;color:var(--mute);margin-top:12px"><b style="color:var(--ink)" data-i="contrib_title"></b><ol style="padding-left:20px;line-height:1.6;margin:6px 0"><li data-i="contrib_1"></li><li data-i="contrib_2"></li><li data-i="contrib_3"></li><li data-i="contrib_4"></li></ol><a id="repolink" target="_blank" rel="noopener noreferrer" style="color:var(--accent)" hidden data-i="contrib_link"></a><span id="reposoon" data-i="contrib_soon"></span></div></details>
 </main>
-<footer style="text-align:center;padding:20px 16px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:40px">
-<p style="margin:8px 0"><a href="mailto:oleksa.vyshnivsky@gmail.com" style="color:var(--accent);text-decoration:none">📧 Email me</a></p>
-<p style="margin:8px 0"><a href="https://github.com/oleksavyshnivsky/alphakana" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none">🔗 View on GitHub</a></p>
-</footer>
+<div class="sidebar">
+<a href="mailto:oleksa.vyshnivsky@gmail.com" title="Email me">📧</a>
+<a href="https://github.com/oleksavyshnivsky/alphakana" target="_blank" rel="noopener noreferrer" title="View on GitHub">🔗</a>
+</div>
 <script>
 (function(){
 var H="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
